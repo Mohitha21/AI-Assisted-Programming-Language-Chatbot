@@ -30,6 +30,10 @@ DB_NAME = "chatbot.db"
 MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 PISTON_API_URL = os.getenv("PISTON_API_URL", "").rstrip("/")
+# Piston API Configuration
+PISTON_API_URL = "https://api.onlinecompiler.io/api/v2/piston"
+PISTON_API_KEY = st.secrets["PISTON_API_KEY"]
+
 
 # ==================================================
 # 2. PROGRAMMING LANGUAGE CONFIGURATION
