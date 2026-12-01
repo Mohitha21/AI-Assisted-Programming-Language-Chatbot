@@ -1055,21 +1055,25 @@ SELECT * FROM students;
 
                         execution_response = requests.post(
                             f"{PISTON_API_URL}/execute",
-                            json={
-                                "language": runtime["language"],
-                                "version": runtime["version"],
-                                "files": [
-                                    {
-                                        "name": filename,
-                                        "content": code
-                                    }
-                                ],
-                                "stdin": stdin_value,
-                                "run_timeout": 3000,
-                                "compile_timeout": 10000
+                            headers={
+                                 "Authorization": PISTON_API_KEY
                             },
-                            timeout=30
-                        )
+                        json={
+                             "language": runtime["language"],
+                             "version": runtime["version"],
+                             "files": [
+                            {
+                                 "name": filename,
+                                 "content": code
+                            }
+                        ],
+                        "stdin": stdin_value,
+                        "run_timeout": 3000,
+                        "compile_timeout": 10000
+                    },
+                    timeout=30
+                )
+
 
                         if not execution_response.ok:
 
